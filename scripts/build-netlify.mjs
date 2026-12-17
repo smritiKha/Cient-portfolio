@@ -83,7 +83,25 @@ function wrap(s,size=10,bold=false,x=48){
 }
 function heading(s){y-=10;line(s.toUpperCase(),11,true,true);ops.push('0.82 0.78 0.70 RG 48 '+(y+2)+' m 547 '+(y+2)+' l S');y-=6;}
 function page(){pages.push(ops.join('\n'));ops=[];y=790;}
-const portrait = html.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/)?.[1];
+// Embed the original high-resolution PNG in the generated CV PDF without resizing the source.
+const portraitPng = readFileSync(join(source, 'images/Professional Chef Portrait.png'));
+const pngSignature = '89504e470d0a1a0a';
+if (portraitPng.subarray(0, 8).toString('hex') !== pngSignature) throw new Error('Invalid professional chef PNG portrait');
+const portraitWidth = portraitPng.readUInt32BE(16);
+const portraitHeight = portraitPng.readUInt32BE(20);
+const bitDepth = portraitPng[24], colorType = portraitPng[25], compression = portraitPng[26], filter = portraitPng[27], interlace = portraitPng[28];
+if (bitDepth !== 8 || colorType !== 2 || compression !== 0 || filter !== 0 || interlace !== 0) throw new Error('Portrait PNG must be non-interlaced 8-bit RGB');
+const idatChunks = [];
+for (let pos = 8; pos + 12 <= portraitPng.length;) {
+  const len = portraitPng.readUInt32BE(pos);
+  const type = portraitPng.toString('ascii', pos + 4, pos + 8);
+  if (type === 'IDAT') idatChunks.push(portraitPng.subarray(pos + 8, pos + 8 + len));
+  pos += len + 12;
+  if (type === 'IEND') break;
+}
+if (!idatChunks.length) throw new Error('Portrait PNG has no IDAT data');
+const portraitHex = Buffer.concat(idatChunks).toString('hex');
+const portrait = true;
 if(portrait){ops.push('q 99.21 0 0 127.56 448 671 cm /Portrait Do Q');}
 line('ROMAN RAI',30,true);line('CHEF DE PARTIE',14,true,true);
 wrap('Dubai, UAE | +971 56 849 3578 | theromanrai@gmail.com',10);
@@ -109,7 +127,7 @@ const edu=html.match(/<section class="education">[\s\S]*?<p>([\s\S]*?)<\/p>/);
 if(edu)for(const s of edu[1].split(/<br\s*\/?\s*>/))wrap(plain(s));
 page();
 const objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
-const portraitId=portrait?objects.push('<< /Type /XObject /Subtype /Image /Width 105 /Height 135 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length '+(Buffer.from(portrait,'base64').length*2+1)+' >>\nstream\n'+Buffer.from(portrait,'base64').toString('hex')+'>\nendstream'):0;
+const portraitId=objects.push('<< /Type /XObject /Subtype /Image /Width '+portraitWidth+' /Height '+portraitHeight+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /FlateDecode] /DecodeParms [null << /Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns '+portraitWidth+' >>] /Length '+(portraitHex.length+1)+' >>\nstream\n'+portraitHex+'>\nendstream');
 const kids=[];
 for(const stream of pages){const n=objects.length+1;kids.push(n+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> '+(portraitId?'/XObject << /Portrait '+portraitId+' 0 R >>':'')+' >> /Contents '+(n+1)+' 0 R >>');objects.push('<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'\nendstream');}
 objects[1]='<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.join(' ')+'] >>';
