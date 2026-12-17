@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, copyFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, copyFileSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Deploy the original Spring Boot static frontend, including its unchanged 3D design.
@@ -65,3 +65,50 @@ writeFileSync(join(target,'data/portfolio.json'), JSON.stringify({
 // A static host cannot support the Java-backed admin interface.
 rmSync(join(target,'admin'), { recursive: true, force: true });
 console.log('Netlify static build ready at ' + target);
+
+ // Generate a searchable PDF from the same CV HTML at every deployment.
+const html = readFileSync(join(source,'cv.html'),'utf8');
+const plain = s => s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[^\x20-\x7e]/g,' ').trim();
+const pdfEscape = s => s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+const pages = [];
+let ops=[], y=790;
+function line(s,size=10,bold=false,gold=false,x=48){
+  ops.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+(gold?'0.53 0.37 0.19':'0.12 0.16 0.19')+' rg 1 0 0 1 '+x+' '+y+' Tm ('+pdfEscape(s)+') Tj ET');
+  y-=size+5;
+}
+function wrap(s,size=10,bold=false,x=48){
+  const max=Math.floor((547-x)/(size*0.51));let row='';
+  for(const w of s.split(/\s+/)){if(row && (row+' '+w).length>max){line(row,size,bold,false,x);row=w;}else row+=(row?' ':'')+w;}
+  if(row)line(row,size,bold,false,x);
+}
+function heading(s){y-=10;line(s.toUpperCase(),11,true,true);ops.push('0.82 0.78 0.70 RG 48 '+(y+2)+' m 547 '+(y+2)+' l S');y-=6;}
+function page(){pages.push(ops.join('\n'));ops=[];y=790;}
+line('ROMAN RAI',30,true);line('CHEF DE PARTIE',14,true,true);
+wrap('Burjuman, Dubai, UAE | +971 56 849 3578 | theromanrai@gmail.com',10);
+heading('Professional Profile');wrap(plain(html.match(/<p class="summary">([\s\S]*?)<\/p>/)[1]));
+heading('Professional Experience');
+for(const m of html.matchAll(/<article class="job">([\s\S]*?)<\/article>/g)){
+ const body=m[1];if(y<155)page();
+ wrap(plain(body.match(/<h3>(.*?)<\/h3>/)[1]),11,true);
+ wrap(plain(body.match(/<p class="meta">(.*?)<\/p>/)[1]),9);
+ for(const li of body.matchAll(/<li>(.*?)<\/li>/g))wrap('- '+plain(li[1]),10,false,54);
+ y-=9;
+}
+if(y<350)page();
+heading('Core Culinary & Operational Skills');
+for(const m of html.matchAll(/<div class="skill-group"><h3>(.*?)<\/h3><ul class="skill-grid">([\s\S]*?)<\/ul><\/div>/g)){
+ line(plain(m[1]),11,true);const items=[...m[2].matchAll(/<li>(.*?)<\/li>/g)].map(a=>plain(a[1]));
+ for(let i=0;i<items.length;i+=2){const yy=y;line(items[i],10,false,false,54);if(items[i+1]){y=yy;line(items[i+1],10,false,false,305);}}
+ y-=8;
+}
+heading('Education & Languages');
+const edu=html.match(/<section class="education">[\s\S]*?<p>([\s\S]*?)<\/p>/);
+if(edu)for(const s of edu[1].split(/<br\s*\/?\s*>/))wrap(plain(s));
+page();
+const objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
+const kids=[];
+for(const stream of pages){const n=objects.length+1;kids.push(n+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(n+1)+' 0 R >>');objects.push('<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'\nendstream');}
+objects[1]='<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.join(' ')+'] >>';
+let pdf='%PDF-1.4\n', offsets=[0];objects.forEach((o,i)=>{offsets.push(Buffer.byteLength(pdf));pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});const start=Buffer.byteLength(pdf);pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
+writeFileSync(join(target,'Roman_Rai_CV.pdf'),pdf);
+writeFileSync(join(target,'Roman_Rai_Chef_de_Partie_CV.pdf'),pdf);
