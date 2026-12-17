@@ -83,8 +83,11 @@ function wrap(s,size=10,bold=false,x=48){
 }
 function heading(s){y-=10;line(s.toUpperCase(),11,true,true);ops.push('0.82 0.78 0.70 RG 48 '+(y+2)+' m 547 '+(y+2)+' l S');y-=6;}
 function page(){pages.push(ops.join('\n'));ops=[];y=790;}
+const portrait = html.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/)?.[1];
+if(portrait){ops.push('q 99.21 0 0 127.56 448 671 cm /Portrait Do Q');}
 line('ROMAN RAI',30,true);line('CHEF DE PARTIE',14,true,true);
 wrap('Dubai, UAE | +971 56 849 3578 | theromanrai@gmail.com',10);
+if(portrait)y=Math.min(y,655);
 heading('Professional Profile');wrap(plain(html.match(/<p class="summary">([\s\S]*?)<\/p>/)[1]));
 heading('Professional Experience');
 for(const m of html.matchAll(/<article class="job">([\s\S]*?)<\/article>/g)){
@@ -106,8 +109,9 @@ const edu=html.match(/<section class="education">[\s\S]*?<p>([\s\S]*?)<\/p>/);
 if(edu)for(const s of edu[1].split(/<br\s*\/?\s*>/))wrap(plain(s));
 page();
 const objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
+const portraitId=portrait?objects.push('<< /Type /XObject /Subtype /Image /Width 105 /Height 135 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length '+(Buffer.from(portrait,'base64').length*2+1)+' >>\nstream\n'+Buffer.from(portrait,'base64').toString('hex')+'>\nendstream'):0;
 const kids=[];
-for(const stream of pages){const n=objects.length+1;kids.push(n+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(n+1)+' 0 R >>');objects.push('<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'\nendstream');}
+for(const stream of pages){const n=objects.length+1;kids.push(n+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> '+(portraitId?'/XObject << /Portrait '+portraitId+' 0 R >>':'')+' >> /Contents '+(n+1)+' 0 R >>');objects.push('<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'\nendstream');}
 objects[1]='<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.join(' ')+'] >>';
 let pdf='%PDF-1.4\n', offsets=[0];objects.forEach((o,i)=>{offsets.push(Buffer.byteLength(pdf));pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});const start=Buffer.byteLength(pdf);pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
 writeFileSync(join(target,'Roman_Rai_CV.pdf'),pdf);
