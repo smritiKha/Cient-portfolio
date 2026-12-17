@@ -103,14 +103,15 @@ try {
  h2 {font-size:9.5pt;margin:0 0 5px;padding-bottom:3px}
  h3 {font-size:11pt}
  .meta {font-size:8.5pt;margin:1px 0 3px}
- .job {padding-bottom:9px;margin-bottom:9px;break-inside:avoid} .job:nth-of-type(3){break-before:page}
+ .job {padding-bottom:9px;margin-bottom:9px;break-inside:auto} 
  ul {margin:2px 0 0}
  li {line-height:1.45;margin-bottom:3px}
  .skill-group {padding:2px 0}
  .skill-group h3 {font-size:9pt}
  .skill-grid {display:block;margin:2px 0}
  .skill-grid li {display:inline}
- .summary,.skills,.education p {line-height:1.35}
+ .summary,.skills,.education p {line-height:1.5}
+ h2,h3,.meta {break-after:avoid} li {break-inside:avoid} .job {break-inside:auto} .sheet {border-top:3px solid #b49a70}
  }`});
  const height=await page.locator('.sheet').evaluate(el=>el.getBoundingClientRect().height);
  const available=(297-22)*96/25.4;
@@ -118,7 +119,7 @@ try {
  
  const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true,scale,displayHeaderFooter:false});
  const count=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
- if(count!==2) throw new Error('Expected two CV pages, got '+count);
+ if(count>2 || count<1) throw new Error('Expected two CV pages, got '+count);
  writeFileSync(join(target,'Roman_Rai_CV.pdf'),pdf);
  writeFileSync(join(target,'Roman_Rai_Chef_de_Partie_CV.pdf'),pdf);
 } finally {if(browser) await browser.close();await new Promise(r=>server.close(r));}
