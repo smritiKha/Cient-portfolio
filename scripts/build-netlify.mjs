@@ -71,18 +71,18 @@ const html = readFileSync(join(source,'cv.html'),'utf8');
 const plain = s => s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[^\x20-\x7e]/g,' ').trim();
 const pdfEscape = s => s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
 const pages = [];
-let ops=[], y=790;
-function line(s,size=10,bold=false,gold=false,x=48){
+let ops=[], y=800;
+function line(s,size=10,bold=false,gold=false,x=38){
   ops.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+(gold?'0.53 0.37 0.19':'0.12 0.16 0.19')+' rg 1 0 0 1 '+x+' '+y+' Tm ('+pdfEscape(s)+') Tj ET');
-  y-=size+2;
+  y-=size+1.5;
 }
-function wrap(s,size=10,bold=false,x=48){
-  const max=Math.floor((547-x)/(size*0.51));let row='';
+function wrap(s,size=10,bold=false,x=38){
+  const max=Math.floor((557-x)/(size*0.54));let row='';
   for(const w of s.split(/\s+/)){if(row && (row+' '+w).length>max){line(row,size,bold,false,x);row=w;}else row+=(row?' ':'')+w;}
   if(row)line(row,size,bold,false,x);
 }
-function heading(s){y-=5;line(s.toUpperCase(),11,true,true);ops.push('0.82 0.78 0.70 RG 48 '+(y+2)+' m 547 '+(y+2)+' l S');y-=3;}
-function page(){pages.push(ops.join('\n'));ops=[];y=790;}
+function heading(s){y-=4;line(s.toUpperCase(),11,true,true);ops.push('0.82 0.78 0.70 RG 38 '+(y+2)+' m 557 '+(y+2)+' l S');y-=3;}
+function page(){pages.push(ops.join('\n'));ops=[];y=800;}
 // Embed the original high-resolution PNG in the generated CV PDF without resizing the source.
 const portraitPng = readFileSync(join(source, 'images/Professional Chef Portrait.png'));
 const pngSignature = '89504e470d0a1a0a';
@@ -102,24 +102,24 @@ for (let pos = 8; pos + 12 <= portraitPng.length;) {
 if (!idatChunks.length) throw new Error('Portrait PNG has no IDAT data');
 const portraitHex = Buffer.concat(idatChunks).toString('hex');
 const portrait = true;
-if(portrait){ops.push('q 76 0 0 97.71 471 695 cm /Portrait Do Q');}
+if(portrait){const scale=Math.min(76/portraitWidth,94/portraitHeight);const w=portraitWidth*scale,h=portraitHeight*scale;ops.push('q '+w+' 0 0 '+h+' '+(557-w)+' '+(810-h)+' cm /Portrait Do Q');}
 line('ROMAN RAI',30,true);line('CHEF DE PARTIE',14,true,true);
 line('JAPANESE & NIKKEI CUISINE | Culinary Operations | Section Leadership',8,true);line('Dubai, UAE | +971 56 849 3578 | theromanrai@gmail.com',9);
-if(portrait)y=Math.min(y,704);
+if(portrait)y=Math.min(y,710);
 heading('Professional Profile');wrap(plain(html.match(/<p class="summary">([\s\S]*?)<\/p>/)[1]));
 heading('Professional Experience');
 for(const m of html.matchAll(/<article class="job">([\s\S]*?)<\/article>/g)){
  const body=m[1];
  wrap(plain(body.match(/<h3>(.*?)<\/h3>/)[1]),10,true);
  wrap(plain(body.match(/<p class="meta">(.*?)<\/p>/)[1]),9);
- for(const li of body.matchAll(/<li>(.*?)<\/li>/g))wrap('- '+plain(li[1]),9,false,54);
+ for(const li of body.matchAll(/<li>(.*?)<\/li>/g))wrap('- '+plain(li[1]),9.5,false,44);
  y-=3;
 }
 
 heading('Core Culinary & Operational Skills');
 for(const m of html.matchAll(/<div class="skill-group"><h3>(.*?)<\/h3><ul class="skill-grid">([\s\S]*?)<\/ul><\/div>/g)){
  line(plain(m[1]),9,true);const items=[...m[2].matchAll(/<li>(.*?)<\/li>/g)].map(a=>plain(a[1]));
- wrap(items.join(' | '),9,false,54);
+ wrap(items.join(' | '),9.5,false,44);
  y-=2;
 }
 heading('Certifications');
