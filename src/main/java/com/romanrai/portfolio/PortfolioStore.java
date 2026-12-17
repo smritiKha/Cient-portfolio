@@ -82,7 +82,7 @@ public class PortfolioStore {
         String previousAbout = "I believe good cooking starts with respect: for the ingredient, the people making the meal, and the person sitting down to enjoy it. My approach is curious, hands-on, and grounded in the rhythm of a professional kitchen.";
         String[] previousSkills = {"Mise en place", "Knife skills", "Station organization", "Sauces & seasoning", "Plating", "Team communication"};
 
-        if (profile.role == null || profile.role.isBlank() || "Chef de Partie".equals(profile.role)) profile.role = defaults.role;
+        if (profile.role == null || profile.role.isBlank() || "Senior Chef de Partie".equals(profile.role)) profile.role = defaults.role;
         if (profile.headline == null || profile.headline.isBlank() || "I cook with intention.".equals(profile.headline)
                 || "Culinary Art | In Motion".equals(profile.headline)) profile.headline = defaults.headline;
         if (profile.about == null || profile.about.isBlank() || previousAbout.equals(profile.about)
@@ -257,13 +257,13 @@ public class PortfolioStore {
 
         private List<PortfolioData.Experience> starterExperience() {
         return List.of(
-            experience("mamagato-2021", "Mamagato", "Demi CDP", "Casual Dining & Five-Star Hotel", "2021–2022",
+            experience("mamagato-2021", "Mamagato", "Junior Chef de Partie", "Casual Dining Restaurant", "2021–2022",
                 "Kept essential ingredients ready for daily service, followed direction from the Executive and Sous Chefs, and monitored supply levels."),
             experience("labarra-2023", "LaBarra Nikkei Modern Japanese Restaurant", "Sushi Chef / Team Leader", "UAE", "2023–2025",
                 "Prepared sushi and other menu items to restaurant standards. Managed the assigned station, maintained presentation and consistency, and coordinated with the team during service."),
             experience("taisuke-2025", "Taisuke Restaurant", "Chef de Partie / Team Leader", "UAE", "Jun 2025–Feb 2026",
                 "Maintained food quality, hygiene, and consistency during service. Supported menu development, portion control, waste reduction, and service for staff and guests."),
-            experience("hudson-2026", "Hudson & Rye", "Senior Chef de Partie", "UAE", "Jun 2026–Present",
+            experience("hudson-2026", "Hudson & Rye", "Chef de Partie", "UAE", "Jun 2026–Present",
                 "Lead and motivate the section team during high-volume service. Maintain consistency in preparation, presentation, and timing; oversee mise en place, stock rotation, ordering, and waste reduction."));
         }
 
