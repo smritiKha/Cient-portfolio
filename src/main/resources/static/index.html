@@ -152,7 +152,7 @@
 			// Single navigation controller: Home always displays the hero and clears stale section URLs.
 			(function () {
 				if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-				const sections = new Set(['about','experience','gallery','explosion','skills','credentials','contact']);
+				const sections = new Set(['about','experience','gallery','explosion','skills','certificates','credentials','contact']);
 				const isHome = () => location.pathname === '/' || location.pathname === '/index.html';
 				const cleanPath = () => '/' + location.search;
 				function goHome() {
@@ -217,7 +217,7 @@
 						<span
 							id="profile-role-nav"
 							class="block text-[10px] uppercase tracking-widest text-gray-400"
-							>Senior Chef de Partie</span
+							>Chef de Partie</span
 						>
 					</div>
 				</a>
@@ -242,7 +242,8 @@
 					<a href="#skills" class="hover:text-gold transition-colors"
 						>Skills</a
 					>
-					<a href="#credentials" class="hover:text-gold transition-colors"
+					<a href="#certificates" class="hover:text-gold transition-colors">Certificates</a>
+<a href="#credentials" class="hover:text-gold transition-colors"
 						>Education</a
 					>
 				</nav>
@@ -282,7 +283,7 @@
 						<span
 							class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
 						<span id="profile-availability"
-							>Senior Chef de Partie</span
+							>Chef de Partie</span
 						>
 					</div>
 					<h1
@@ -298,7 +299,7 @@
 					<p
 						class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
 						<span id="profile-about"
-							>My culinary experience spans Japanese, Nikkei, American and European cuisines, with a strong foundation in both casual and fine dining. I bring a thoughtful approach to food preparation, presentation and kitchen leadership, maintaining high standards of quality and consistency throughout service.</span
+							>Chef de Partie with progressive culinary experience since 2021 across casual dining, fine dining and Japanese-Nikkei restaurant environments. Skilled in sushi preparation, American breakfast cuisine, kitchen section management and high-volume service. Experienced in coordinating kitchen teams, supporting menu development, maintaining food quality and managing ingredient usage. Committed to consistent food presentation, efficient kitchen operations and high standards of food safety and hygiene.</span
 						>
 					</p>
 
@@ -330,7 +331,7 @@
                             <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                                 <span class="block text-[10px] sm:text-xs uppercase tracking-[0.3em] text-gold mb-2">The chef behind the craft</span>
                                 <p class="font-serif text-2xl sm:text-3xl text-white">Roman Rai</p>
-                                <p class="text-xs uppercase tracking-[0.18em] text-gray-300 mt-2">Senior Chef de Partie</p>
+                                <p class="text-xs uppercase tracking-[0.18em] text-gray-300 mt-2">Chef de Partie</p>
                             </div>
                         </div>
                     </div>
@@ -449,14 +450,14 @@
 						PROFESSIONAL EXPERIENCE
 					</h2>
 					<p class="text-gray-400 text-sm mt-4">
-											Currently a Senior Chef de Partie at Hudson &amp; Rye, leading section preparation, service coordination, quality control and stock management. Previous roles span Japanese and Nikkei cuisine, casual dining and fine-dining kitchens.
+											Currently a Chef de Partie at Hudson &amp; Rye, leading section preparation, service coordination, quality control and stock management. Previous roles span Japanese and Nikkei cuisine, casual dining and fine-dining kitchens.
 					</p>
 				</div>
 				<div id="experience-list" class="space-y-4">
-					<article class="glass-panel rounded-2xl border border-white/10 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6"><h3 class="font-serif text-lg text-white">Mamagato</h3><div><p class="text-sm text-gold">Demi CDP</p><p class="text-xs text-gray-400 mt-2">Supported daily mise en place and service under senior kitchen leadership, maintaining ingredient readiness and monitoring stock levels.</p></div><p class="text-xs text-gray-400 md:text-right">Casual Dining &amp; Five-Star Hotel · 2021–2022</p></article>
+					<article class="glass-panel rounded-2xl border border-white/10 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6"><h3 class="font-serif text-lg text-white">Mamagato</h3><div><p class="text-sm text-gold">Junior Chef de Partie</p><p class="text-xs text-gray-400 mt-2">Supported daily mise en place and service under senior kitchen leadership, maintaining ingredient readiness and monitoring stock levels.</p></div><p class="text-xs text-gray-400 md:text-right">Casual Dining Restaurant · 2021–2022</p></article>
 					<article class="glass-panel rounded-2xl border border-white/10 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6"><h3 class="font-serif text-lg text-white">LaBarra Nikkei Modern Japanese Restaurant</h3><div><p class="text-sm text-gold">Sushi Chef / Team Leader</p><p class="text-xs text-gray-400 mt-2">Prepared sushi and menu selections to established standards, overseeing station readiness, presentation, consistency, and coordination throughout service.</p></div><p class="text-xs text-gray-400 md:text-right">UAE · 2023–2025</p></article>
 					<article class="glass-panel rounded-2xl border border-white/10 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6"><h3 class="font-serif text-lg text-white">Taisuke Restaurant</h3><div><p class="text-sm text-gold">Chef de Partie / Team Leader</p><p class="text-xs text-gray-400 mt-2">Maintained food quality, hygiene, and consistency during service while contributing to menu development, portion control, and waste management.</p></div><p class="text-xs text-gray-400 md:text-right">UAE · Jun 2025–Feb 2026</p></article>
-					<article class="glass-panel rounded-2xl border border-white/10 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6"><h3 class="font-serif text-lg text-white">Hudson &amp; Rye</h3><div><p class="text-sm text-gold">Senior Chef de Partie</p><p class="text-xs text-gray-400 mt-2">Lead section operations during high-volume service, maintaining standards in preparation, presentation, and timing while overseeing mise en place, stock rotation, ordering, and waste reduction.</p></div><p class="text-xs text-gray-400 md:text-right">UAE · Jun 2026–Present</p></article>
+					<article class="glass-panel rounded-2xl border border-white/10 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6"><h3 class="font-serif text-lg text-white">Hudson &amp; Rye</h3><div><p class="text-sm text-gold">Chef de Partie</p><p class="text-xs text-gray-400 mt-2">Lead section operations during high-volume service, maintaining standards in preparation, presentation, and timing while overseeing mise en place, stock rotation, ordering, and waste reduction.</p></div><p class="text-xs text-gray-400 md:text-right">UAE · Jun 2026–Present</p></article>
 				</div>
 			</div>
 		</section>
@@ -627,33 +628,8 @@
 			</div>
 		</section>
 
-		<section id="skills" class="py-24 bg-surface border-y border-white/5">
-			<div
-				class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-				<div class="lg:col-span-5">
-					<span
-						class="text-xs uppercase tracking-widest text-gold font-medium"
-						>At the pass</span
-					>
-					<h2 class="text-3xl sm:text-4xl font-serif font-bold mt-3">
-						WHAT I BRING TO THE KITCHEN
-					</h2>
-					<p class="text-gray-400 text-sm mt-4">
-						Practical skills developed in professional kitchens.
-					</p>
-				</div>
-				<div
-					id="skill-list"
-					class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-200">
-					<div class="flex items-center gap-3 py-2 text-gray-200"><i class="fa-solid fa-check text-gold" aria-hidden="true"></i><span>Food plating and garnish</span></div>
-					<div class="flex items-center gap-3 py-2 text-gray-200"><i class="fa-solid fa-check text-gold" aria-hidden="true"></i><span>Working under pressure</span></div>
-					<div class="flex items-center gap-3 py-2 text-gray-200"><i class="fa-solid fa-check text-gold" aria-hidden="true"></i><span>Quality and consistency</span></div>
-					<div class="flex items-center gap-3 py-2 text-gray-200"><i class="fa-solid fa-check text-gold" aria-hidden="true"></i><span>Team leadership and teamwork</span></div>
-					<div class="flex items-center gap-3 py-2 text-gray-200"><i class="fa-solid fa-check text-gold" aria-hidden="true"></i><span>Time management</span></div>
-					<div class="flex items-center gap-3 py-2 text-gray-200"><i class="fa-solid fa-check text-gold" aria-hidden="true"></i><span>Mise en place and stock rotation</span></div>
-				</div>
-			</div>
-		</section>
+		<section id="skills" class="py-24 bg-surface border-y border-white/5"><div class="max-w-7xl mx-auto px-6"><h2 class="text-3xl sm:text-4xl font-serif font-bold mb-8">Core Culinary &amp; Operational Skills</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><article class="glass-panel rounded-2xl border border-white/10 p-6"><h3 class="text-gold font-semibold uppercase tracking-wider mb-4">Culinary Expertise</h3><ul class="space-y-3 text-sm text-gray-200"><li>Japanese &amp; Nikkei Cuisine</li><li>Sushi Preparation</li><li>American Breakfast</li><li>Fine-Dining Presentation</li><li>Mise en Place</li><li>Food Preparation</li></ul></article><article class="glass-panel rounded-2xl border border-white/10 p-6"><h3 class="text-gold font-semibold uppercase tracking-wider mb-4">Kitchen Operations</h3><ul class="space-y-3 text-sm text-gray-200"><li>Section Management</li><li>High-Volume Service</li><li>Stock Rotation</li><li>Inventory Coordination</li><li>Portion Control</li><li>Food Waste Management</li><li>Food Safety &amp; Hygiene</li></ul></article><article class="glass-panel rounded-2xl border border-white/10 p-6"><h3 class="text-gold font-semibold uppercase tracking-wider mb-4">Leadership &amp; Management</h3><ul class="space-y-3 text-sm text-gray-200"><li>Team Coordination</li><li>Station Supervision</li><li>Menu Development Support</li><li>Service Planning</li><li>Kitchen Communication</li></ul></article></div></div></section>
+<section id="certificates" class="py-24 bg-obsidian border-t border-white/5"><div class="max-w-7xl mx-auto px-6"><span class="text-gold uppercase tracking-widest text-xs">Professional achievements</span><h2 class="text-3xl sm:text-4xl font-serif font-bold mt-3">Certificates</h2><p class="text-gray-400 mt-4">Professional achievements and continuous culinary development.</p><div id="certificate-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div><script>fetch("/data/certificates.json").then(r=>r.ok?r.json():[]).then(items=>{if(!Array.isArray(items)||!items.length)return;const g=document.getElementById("certificate-gallery");document.getElementById("certificate-empty").hidden=true;for(const item of items){const a=document.createElement("a");a.href=item.image;a.target="_blank";a.rel="noopener";a.className="glass-panel rounded-2xl border border-white/10 p-5 block";const img=document.createElement("img");img.src=item.image;img.alt=item.title;img.className="w-full h-56 object-contain";a.append(img);const h=document.createElement("h3");h.className="text-gold mt-4";h.textContent=item.title;a.append(h);const p=document.createElement("p");p.className="text-gray-400 text-sm";p.textContent=[item.issuer,item.date].filter(Boolean).join(" · ");a.append(p);g.append(a)}}).catch(()=>{});</script><p id="certificate-empty" class="text-gray-400 text-sm mt-4">Certificate gallery will be updated when documents are available.</p></div></section>
 
 		<section id="credentials" class="py-24 bg-obsidian border-t border-white/5">
 			<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -721,7 +697,7 @@
 				<p
 					id="footer-summary"
 					class="text-xs uppercase tracking-widest text-gray-400">
-					Senior Chef de Partie · Japanese · Peruvian · European influences
+					Chef de Partie · Japanese · Peruvian · European influences
 				</p>
 				<p class="text-xs text-gray-600">
 					© <span id="copyright-year">2026</span> Roman Rai Culinary
