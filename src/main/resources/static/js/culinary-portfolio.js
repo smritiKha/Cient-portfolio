@@ -15,7 +15,7 @@ function renderExperience(entries) {
 	[...entries].sort((a, b) => {
 \t\tconst aCurrent = /present|current/i.test(a.dates || '') ? 1 : 0;
 \t\tconst bCurrent = /present|current/i.test(b.dates || '') ? 1 : 0;
-\t\treturn bCurrent - aCurrent;
+\t\treturn bCurrent - aCurrent || (Number((b.dates || '').match(/\d{4}/)?.[0]) || 0) - (Number((a.dates || '').match(/\d{4}/)?.[0]) || 0);
 \t}).forEach((entry) => {
 		const article = document.createElement('article');
 		article.className =
@@ -43,6 +43,7 @@ function renderExperience(entries) {
 
 function renderSkills(skills) {
 	const container = document.getElementById('skill-list');
+	if (!container) return;
 	container.replaceChildren();
 	skills.filter(Boolean).forEach((skill) => {
 		const item = document.createElement('div');
