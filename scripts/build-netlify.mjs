@@ -18,9 +18,9 @@ copyFileSync(threeSource, join(threeTarget, 'three.min.js'));
 // Supply the public starter content for the frontend's existing JSON fallback.
 const profile = {
   name: 'Roman Rai',
-  role: 'Senior Chef de Partie',
+  role: 'Chef de Partie',
   headline: 'COOKING WITH PURPOSE',
-  about: 'My culinary experience spans casual and fine-dining kitchens, with a focus on sushi preparation, station leadership, consistent execution, and thoughtful service. I value precise technique, strong teamwork, and the discipline required to deliver quality throughout service.',
+  about: 'Chef de Partie with progressive culinary experience since 2021 across casual dining, fine dining and Japanese-Nikkei restaurant environments. Skilled in sushi preparation, American breakfast cuisine, kitchen section management and high-volume service. Experienced in coordinating kitchen teams, supporting menu development, maintaining food quality and managing ingredient usage. Committed to consistent food presentation, efficient kitchen operations and high standards of food safety and hygiene.',
   email: 'theromanrai@gmail.com',
   phone: '0568493578',
   location: 'Burjuman, Dubai, UAE',
@@ -28,7 +28,7 @@ const profile = {
   referenceNote: 'Professional references available upon request.',
   portrait: '/images/me.png',
   resumeUrl: '',
-  skills: ['Plating and presentation', 'Composure during service', 'Food quality and consistency', 'Kitchen team leadership', 'Cross-team collaboration', 'Service and time management', 'Mise en place', 'Stock control and rotation'],
+  skills: ["Japanese & Nikkei Cuisine", "Sushi Preparation", "American Breakfast", "Fine-Dining Presentation", "Mise en Place", "Food Preparation", "Section Management", "High-Volume Service", "Stock Rotation", "Inventory Coordination", "Portion Control", "Food Waste Management", "Food Safety & Hygiene", "Team Coordination", "Station Supervision", "Menu Development Support", "Service Planning", "Kitchen Communication"],
   education: ['Intermediate School | Buddha Smriti Education Foundation | 2018 | 3.65 CGPA', 'High School Diploma | Devi Secondary School | 2018–2020 | 3.21 CGPA'],
   languages: ['English', 'Hindi']
 };
@@ -50,10 +50,10 @@ const dishes = [
   description: title, imageFit: 'cover'
 }));
 const experience = [
-  {id:'mamagato-2021',venue:'Mamagato',role:'Demi CDP',location:'Casual Dining & Five-Star Hotel',dates:'2021–2022',details:'Kept essential ingredients ready for daily service, followed direction from the Executive and Sous Chefs, and monitored supply levels.'},
+  {id:'mamagato-2021',venue:'Mamagato',role:'Junior Chef de Partie',location:'Casual Dining Restaurant',dates:'2021–2022',details:'Kept essential ingredients ready for daily service, followed direction from the Executive and Sous Chefs, and monitored supply levels.'},
   {id:'labarra-2023',venue:'LaBarra Nikkei Modern Japanese Restaurant',role:'Sushi Chef / Team Leader',location:'UAE',dates:'2023–2025',details:'Prepared sushi and other menu items to restaurant standards. Managed the assigned station, maintained presentation and consistency, and coordinated with the team during service.'},
   {id:'taisuke-2025',venue:'Taisuke Restaurant',role:'Chef de Partie / Team Leader',location:'UAE',dates:'Jun 2025–Feb 2026',details:'Maintained food quality, hygiene, and consistency during service. Supported menu development, portion control, waste reduction, and service for staff and guests.'},
-  {id:'hudson-2026',venue:'Hudson & Rye',role:'Senior Chef de Partie',location:'UAE',dates:'Jun 2026–Present',details:'Lead and motivate the section team during high-volume service. Maintain consistency in preparation, presentation, and timing; oversee mise en place, stock rotation, ordering, and waste reduction.'}
+  {id:'hudson-2026',venue:'Hudson & Rye',role:'Chef de Partie',location:'UAE',dates:'Jun 2026–Present',details:'Lead and motivate the section team during high-volume service. Maintain consistency in preparation, presentation, and timing; oversee mise en place, stock rotation, ordering, and waste reduction.'}
 ];
 mkdirSync(join(target,'data'), { recursive:true });
 writeFileSync(join(target,'data/portfolio.json'), JSON.stringify({
