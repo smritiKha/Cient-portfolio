@@ -127,7 +127,7 @@ async function loadPortfolioContent() {
 			dishes,
 		};
 		document.getElementById('profile-role-nav').textContent =
-			profile.role || 'Senior Chef de Partie';
+			profile.role || 'Chef de Partie';
 		document.getElementById('profile-availability').textContent =
 			profile.availability || '';
 		document.getElementById('profile-about').textContent =
@@ -135,7 +135,7 @@ async function loadPortfolioContent() {
 		document.getElementById('kitchen-profile-name').textContent =
 			profile.name || 'Roman Rai';
 		document.getElementById('kitchen-profile-role').textContent =
-			profile.role || 'Senior Chef de Partie';
+			profile.role || 'Chef de Partie';
 		const headline = document.getElementById('profile-headline');
 		const headlineText = profile.headline || 'COOKING WITH PURPOSE';
 		const headlineParts = headlineText.includes('|')
@@ -201,7 +201,7 @@ async function loadPortfolioContent() {
 		document.getElementById('reference-note').textContent =
 			profile.referenceNote || '';
 		document.getElementById('footer-summary').textContent =
-			`${profile.role || 'Senior Chef de Partie'} · Japanese · Peruvian · European influences`;
+			`${profile.role || 'Chef de Partie'} · Japanese · Peruvian · European influences`;
 		document.getElementById('copyright-year').textContent =
 			new Date().getFullYear();
 		renderExperience(data.experience || []);
