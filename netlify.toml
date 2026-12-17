@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/build-netlify.mjs"
+  command = "npm install --no-save playwright@1.51.1 && npx playwright install chromium && node scripts/build-netlify.mjs"
   publish = "netlify-dist"
 
 [build.environment]
