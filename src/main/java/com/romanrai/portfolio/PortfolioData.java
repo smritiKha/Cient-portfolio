@@ -16,9 +16,9 @@ public class PortfolioData {
 
     public static class Profile {
         public String name = "Roman Rai";
-        public String role = "Senior Chef de Partie";
+        public String role = "Chef de Partie";
         public String headline = "COOKING WITH PURPOSE";
-        public String about = "My culinary experience spans casual and fine-dining kitchens, with a focus on sushi preparation, station leadership, consistent execution, and thoughtful service. I value precise technique, strong teamwork, and the discipline required to deliver quality throughout service.";
+        public String about = "Chef de Partie with progressive culinary experience since 2021 across casual dining, fine dining and Japanese-Nikkei restaurant environments. Skilled in sushi preparation, American breakfast cuisine, kitchen section management and high-volume service. Experienced in coordinating kitchen teams, supporting menu development, maintaining food quality and managing ingredient usage. Committed to consistent food presentation, efficient kitchen operations and high standards of food safety and hygiene.";
         public String email = "theromanrai@gmail.com";
         public String phone = "0568493578";
         public String location = "Burjuman, Dubai, UAE";
@@ -26,7 +26,7 @@ public class PortfolioData {
         public String referenceNote = "Professional references available upon request.";
         public String portrait = "/images/me.png";
         public String resumeUrl = "";
-        public String[] skills = {"Plating and presentation", "Composure during service", "Food quality and consistency", "Kitchen team leadership", "Cross-team collaboration", "Service and time management", "Mise en place", "Stock control and rotation"};
+        public String[] skills = {"Japanese & Nikkei Cuisine", "Sushi Preparation", "American Breakfast", "Fine-Dining Presentation", "Mise en Place", "Food Preparation", "Section Management", "High-Volume Service", "Stock Rotation", "Inventory Coordination", "Portion Control", "Food Waste Management", "Food Safety & Hygiene", "Team Coordination", "Station Supervision", "Menu Development Support", "Service Planning", "Kitchen Communication"};
         public String[] education = {
             "Intermediate School | Buddha Smriti Education Foundation | 2018 | 3.65 CGPA",
             "High School Diploma | Devi Secondary School | 2018–2020 | 3.21 CGPA"
