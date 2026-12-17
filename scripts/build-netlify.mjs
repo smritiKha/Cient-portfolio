@@ -84,7 +84,8 @@ function wrap(s,size=10,bold=false,x=48){
 function heading(s){y-=10;line(s.toUpperCase(),11,true,true);ops.push('0.82 0.78 0.70 RG 48 '+(y+2)+' m 547 '+(y+2)+' l S');y-=6;}
 function page(){pages.push(ops.join('\n'));ops=[];y=790;}
 line('ROMAN RAI',30,true);line('CHEF DE PARTIE',14,true,true);
-wrap('Burjuman, Dubai, UAE | +971 56 849 3578 | theromanrai@gmail.com',10);
+wrap('Dubai, UAE | +971 56 849 3578 | theromanrai@gmail.com',10);
+wrap('LinkedIn: linkedin.com/in/roman-rai-a38384313/',9);
 heading('Professional Profile');wrap(plain(html.match(/<p class="summary">([\s\S]*?)<\/p>/)[1]));
 heading('Professional Experience');
 for(const m of html.matchAll(/<article class="job">([\s\S]*?)<\/article>/g)){
