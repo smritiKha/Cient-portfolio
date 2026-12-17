@@ -20,7 +20,7 @@ const profile = {
   name: 'Roman Rai',
   role: 'Chef de Partie',
   headline: 'COOKING WITH PURPOSE',
-  about: 'Chef de Partie with progressive culinary experience since 2021 across casual dining, fine dining and Japanese-Nikkei restaurant environments. Skilled in sushi preparation, American breakfast cuisine, kitchen section management and high-volume service. Experienced in coordinating kitchen teams, supporting menu development, maintaining food quality and managing ingredient usage. Committed to consistent food presentation, efficient kitchen operations and high standards of food safety and hygiene.',
+  about: 'I bring precision, creativity and discipline to every service. As a Chef de Partie with experience since 2021, I specialise in Japanese and Nikkei cuisine, sushi and American breakfast, combining refined presentation with confident kitchen leadership.',
   email: 'theromanrai@gmail.com',
   phone: '0568493578',
   location: 'Burjuman, Dubai, UAE',
