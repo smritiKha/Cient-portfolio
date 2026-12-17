@@ -92,20 +92,20 @@ try {
  await page.addStyleTag({content:`
  @page {size:A4;margin:11mm 13mm}
  @media print {
- body {font-family:'DM Sans',Arial,sans-serif;font-size:9.5pt;line-height:1.3}
+ body {font-family:'DM Sans',Arial,sans-serif;font-size:10.5pt;line-height:1.4}
  .sheet {width:100%;padding:0;margin:0;box-shadow:none}
  header {padding-bottom:7px}
  h1 {font-size:27pt;line-height:1.1}
  .role {font-size:11pt}
  .special,.contact {font-size:8.5pt;line-height:1.35}
  .cv-portrait {width:28mm;height:36mm;object-fit:cover}
- section {margin-top:8px}
+ section {margin-top:14px}
  h2 {font-size:9.5pt;margin:0 0 5px;padding-bottom:3px}
- h3 {font-size:10pt}
+ h3 {font-size:11pt}
  .meta {font-size:8.5pt;margin:1px 0 3px}
- .job {padding-bottom:4px;margin-bottom:4px}
+ .job {padding-bottom:9px;margin-bottom:9px;break-inside:avoid} .job:nth-of-type(3){break-before:page}
  ul {margin:2px 0 0}
- li {line-height:1.3;margin-bottom:1px}
+ li {line-height:1.45;margin-bottom:3px}
  .skill-group {padding:2px 0}
  .skill-group h3 {font-size:9pt}
  .skill-grid {display:block;margin:2px 0}
@@ -114,11 +114,11 @@ try {
  }`});
  const height=await page.locator('.sheet').evaluate(el=>el.getBoundingClientRect().height);
  const available=(297-22)*96/25.4;
- const scale=Math.min(1,(available-4)/height);
- if(scale<0.90) throw new Error('CV too long for readable single page: '+scale);
+ const scale=1;
+ 
  const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true,scale,displayHeaderFooter:false});
  const count=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
- if(count!==1) throw new Error('Expected one CV page, got '+count);
+ if(count!==2) throw new Error('Expected two CV pages, got '+count);
  writeFileSync(join(target,'Roman_Rai_CV.pdf'),pdf);
  writeFileSync(join(target,'Roman_Rai_Chef_de_Partie_CV.pdf'),pdf);
 } finally {if(browser) await browser.close();await new Promise(r=>server.close(r));}
