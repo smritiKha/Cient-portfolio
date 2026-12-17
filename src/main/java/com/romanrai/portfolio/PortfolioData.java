@@ -18,7 +18,7 @@ public class PortfolioData {
         public String name = "Roman Rai";
         public String role = "Chef de Partie";
         public String headline = "COOKING WITH PURPOSE";
-        public String about = "Chef de Partie with progressive culinary experience since 2021 across casual dining, fine dining and Japanese-Nikkei restaurant environments. Skilled in sushi preparation, American breakfast cuisine, kitchen section management and high-volume service. Experienced in coordinating kitchen teams, supporting menu development, maintaining food quality and managing ingredient usage. Committed to consistent food presentation, efficient kitchen operations and high standards of food safety and hygiene.";
+        public String about = "I bring precision, creativity and discipline to every service. As a Chef de Partie with experience since 2021, I specialise in Japanese and Nikkei cuisine, sushi and American breakfast, combining refined presentation with confident kitchen leadership.";
         public String email = "theromanrai@gmail.com";
         public String phone = "0568493578";
         public String location = "Burjuman, Dubai, UAE";
